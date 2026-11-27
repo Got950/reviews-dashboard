@@ -1,0 +1,189 @@
+/* ==========================================================================
+   vast-console-ui  ·  tokens.css
+   Design tokens for a Vast.ai-style GPU-cloud console.
+
+   PROVENANCE (so you know what is solid vs. guessed)
+   [A] Aurora   = values published on vast.ai/aurora-library (exact)
+   [S] Screen   = pixel-sampled from a real cloud.vast.ai/billing screenshot (exact)
+   [L] Legacy   = read directly from cloud.vast.ai/assets/index.css (exact)
+   [E] Estimate = measured/eyeballed from the screenshot, not in any CSS I could fetch
+   ========================================================================== */
+
+/* ---- Fonts (self-host these; legacy console serves them from /assets) ---- */
+/*   npm i @fontsource/roboto @fontsource/dm-sans @fontsource/space-mono @fontsource/iceland
+     Roboto weights used: 400 500 600 700 (900 exists in legacy) + italic 400/500/700
+     Space Mono: 400 + italic 400.  Iceland is ONLY for the "vast" text wordmark. */
+
+:root {
+  /* ---------- Typography ---------- */
+  --vc-font-base:  'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;   /* [A][L] */
+  --vc-font-btn:   'DM Sans', 'Roboto', sans-serif;                              /* [A] buttons */
+  --vc-font-serif: 'PT Serif', Georgia, serif;                                   /* [A] marketing only */
+  --vc-font-mono:  'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace; /* [L] */
+  --vc-font-brand: 'Iceland', cursive;                                           /* [L] wordmark only */
+
+  --vc-fs-xs: 11px;   /* slider value labels [L] */
+  --vc-fs-sm: 12px;   /* helper, captions, sidebar, table [L][E] */
+  --vc-fs-md: 14px;   /* body base [L] */
+  --vc-fs-lg: 16px;   /* subhead [L] */
+  --vc-fs-xl: 20px;   /* title / big stat [L][E] */
+  --vc-fs-2xl: 24px;  /* headline; GPU count+name on offer cards [L] */
+  --vc-fs-3xl: 34px;  /* h1 [L] */
+  --vc-lh-body: 1.429;
+  --vc-fw-regular: 400; --vc-fw-medium: 500; --vc-fw-semibold: 600; --vc-fw-bold: 700; --vc-fw-black: 900; /* [A] */
+
+  /* ---------- Spacing (Aurora scale) [A] ---------- */
+  --vc-space-0: 0;     --vc-space-2: 2px;  --vc-space-4: 4px;  --vc-space-6: 6px;
+  --vc-space-8: 8px;   --vc-space-10: 10px; --vc-space-12: 12px; --vc-space-16: 16px;
+  --vc-space-20: 20px; --vc-space-24: 24px; --vc-space-28: 28px; --vc-space-32: 32px;
+  --vc-space-36: 36px; --vc-space-40: 40px; --vc-space-48: 48px; --vc-space-60: 60px;
+  /* The legacy CSS reads --Scale-Space-16 / --Scale-Space-24 for .main padding [L] */
+  --Scale-Space-16: var(--vc-space-16);
+  --Scale-Space-24: var(--vc-space-24);
+
+  /* ---------- Radius [A]  (cards measured at 8px [S]) ---------- */
+  --vc-radius-0: 0;  --vc-radius-4: 4px;  --vc-radius-8: 8px;  --vc-radius-12: 12px;  --vc-radius-pill: 72px;
+
+  /* ---------- Elevation: legacy z-levels [L]. Dark UI prefers 1px borders; use shadows only on floating layers ---------- */
+  --vc-shadow-1: 0 1px 3px #0000001f, 0 1px 2px #0000003d;
+  --vc-shadow-2: 0 3px 6px #00000029, 0 3px 6px #0000003b;
+  --vc-shadow-3: 0 10px 20px #00000030, 0 6px 6px #0000003b;
+  --vc-shadow-modal: 0 5px 15px #000032;          /* legacy modal [L] */
+
+  /* ---------- Layout [S][E] ---------- */
+  --vc-topbar-h: 50px;
+  --vc-page-header-h: 49px;
+  --vc-sidebar-w: 204px;       /* legacy drawer is 200px [L]; +1px divider measured [S] */
+  --vc-content-max: 1200px;    /* measured: card grid spans 1200px centred [S] */
+  --vc-gutter: 16px;           /* gap between cards [S] */
+  --vc-control-h: 32px;        /* inputs, selects, nav rows [S] */
+  --vc-btn-sm-h: 24px;         /* "Add Card" button measured 67x24 [S] */
+  --vc-bp-sm: 544px; --vc-bp-md: 768px; --vc-bp-lg: 992px; --vc-bp-xl: 1200px; --vc-bp-drawer: 1360px; /* [L] */
+
+  /* ---------- Motion [L] ---------- */
+  --vc-ease: ease-in-out;
+  --vc-dur-fast: 200ms;   /* hovers, drawer, theme swap */
+  --vc-dur-med: 300ms;    /* modals, accordions */
+  --vc-ease-expand: cubic-bezier(.55, .085, .68, .53);  /* card expando height */
+
+  /* ---------- Brand (same in both themes) [A][S] ---------- */
+  --vc-brand-200: #dee5ff;
+  --vc-brand-500: #315fff;   /* primary fill, toggle, Add Card, outlined-btn stroke  [S] */
+  --vc-brand-600: #597eff;   /* hover fill; link text on dark ("Breakdown")          [S] */
+  --vc-brand-700: #2751e1;   /* avatar fill, pressed                                 [S] */
+  --vc-brand-800: #a8bbff;
+  --vc-brand-1000: #000d3c;
+
+  /* ---------- Status [A] ---------- */
+  --vc-success: #12b76a;  --vc-success-soft: #32d583;  --vc-success-bg: #f6fef9;
+  --vc-warning: #f79009;  --vc-warning-soft: #fec84b;  --vc-warning-strong: #ec4a0a;
+  --vc-error:   #f04438;  --vc-error-strong: #d92d20;  --vc-error-bg: #fef3f2;
+
+  /* ---------- Chart series (billing legend) [S] ---------- */
+  --vc-series-total: #12b76a;
+  --vc-series-instance: #dd2590;
+  --vc-series-serverless: #bdb4fe;
+  --vc-series-volume: #f79009;
+}
+
+/* ======================= DARK (default) ======================= */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --vc-bg-page:      #1a1a1a;  /* page, top bar, sidebar, cards, inputs: ALL the same surface [S] */
+  --vc-bg-raised:    #282828;  /* notice strips, table header, inactive chips, legend pills    [S] */
+  --vc-bg-hover:     #3e3e3e;  /* selected/hover nav row, active legend pill                    [S] */
+  --vc-bg-active:    #595959;  /* selected segmented chip ("All")                               [S] */
+
+  --vc-border:       #595959;  /* cards, inputs, selects (1px)                                  [S] */
+  --vc-divider:      #3e3e3e;  /* sidebar edge, top-bar bottom edge, header rule                [S] */
+
+  --vc-text:         #f6f6f6;  /* nav links, selected item, "Credit:" label                     [S] */
+  --vc-text-soft:    #dddddd;  /* card titles (legacy --text in .dark)                          [L][S] */
+  --vc-text-2:       #9f9f9f;  /* nav items, helper text, table meta                            [S] */
+  --vc-text-3:       #727272;  /* section labels ("Account"), big muted numbers                 [S] */
+  --vc-text-disabled:#595959;
+
+  --vc-link:         #597eff;
+  --vc-icon:         #9f9f9f;
+  --vc-icon-brand:   #597eff;
+  --vc-brand-subtle: rgba(49, 95, 255, .16);
+  --vc-focus-ring:   0 0 0 2px #1a1a1a, 0 0 0 4px #597eff;
+  --vc-scrim:        rgba(0, 0, 0, .3);   /* legacy drawer scrim [L] */
+  --vc-skeleton:     #282828;
+}
+
+/* ======================= LIGHT (Aurora) [A] ======================= */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --vc-bg-page:      #f9fafb;
+  --vc-bg-surface:   #ffffff;
+  --vc-bg-raised:    #f6f6f6;
+  --vc-bg-hover:     #f8f9ff;   /* ui.selected */
+  --vc-bg-active:    #dee5ff;
+
+  --vc-border:       #d4d4d4;
+  --vc-divider:      #e9e9e9;
+
+  --vc-text:         #1a1a1a;
+  --vc-text-soft:    #1a1a1a;
+  --vc-text-2:       #727272;
+  --vc-text-3:       #9f9f9f;
+  --vc-text-disabled:#d4d4d4;
+
+  --vc-link:         #315fff;
+  --vc-icon:         #595959;
+  --vc-icon-brand:   #315fff;
+  --vc-brand-subtle: #f8f9ff;
+  --vc-focus-ring:   0 0 0 2px #ffffff, 0 0 0 4px #315fff;
+  --vc-scrim:        rgba(0, 0, 0, .3);
+  --vc-skeleton:     #e9e9e9;
+}
+/* In dark mode cards sit on the page colour; give them an explicit surface token anyway so theming stays one-line */
+:root, [data-theme="dark"] { --vc-bg-surface: #1a1a1a; }
+
+/* ======================= LEGACY (search/create pages) [L] =======================
+   Only use if you need the old purple-navy dark panels or the MUI-blue accent.
+   The new shell above supersedes these. */
+:root {
+  --legacy-primary:    #3f99e8;  --legacy-primary-hover: #56a5eb;
+  --legacy-accent:     #1e88e5;  --legacy-primary-dark:  #0d47a1;  --legacy-primary-light: #bbdefb;
+  --legacy-danger:     #f44336;  --legacy-warning-btn:   #f18e00;
+  --legacy-link:       #6494cb;
+  --legacy-dark-panel: #37374d;  /* dark card / modal surface */
+  --legacy-dark-body:  #000000;  --legacy-dark-text: #dddddd;
+  --legacy-light-body: #f4f6f9;  --legacy-light-panel: #ffffff;
+  --legacy-success: #40bf66;  --legacy-error: #ef4500;  --legacy-error-text: #ce3c31;
+  --legacy-save-pill: #4caf50;  --legacy-datacenter-pill: #56a5eb;
+  --legacy-live-orange: #ff6d00;  --legacy-live-purple: #7700d8;   /* "Occ"/"#Running" and "#Stored" badges */
+  --legacy-invert-dark: invert(.9);   /* applied to logo images in dark mode */
+}
+
+/* ======================= Base ======================= */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body {
+  margin: 0;
+  font-family: var(--vc-font-base);
+  font-size: var(--vc-fs-md);
+  line-height: var(--vc-lh-body);
+  color: var(--vc-text);
+  background: var(--vc-bg-page);
+}
+.vc-num { font-variant-numeric: tabular-nums; }   /* prices, balances, table amounts */
+.vc-mono { font-family: var(--vc-font-mono); }    /* IDs, SSH commands, image names */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ======================= Tailwind v4 mapping (optional) =======================
+@theme inline {
+  --color-page: var(--vc-bg-page);       --color-surface: var(--vc-bg-surface);
+  --color-raised: var(--vc-bg-raised);   --color-hover: var(--vc-bg-hover);
+  --color-line: var(--vc-border);        --color-divider: var(--vc-divider);
+  --color-fg: var(--vc-text);            --color-fg-2: var(--vc-text-2);   --color-fg-3: var(--vc-text-3);
+  --color-brand: var(--vc-brand-500);    --color-brand-hover: var(--vc-brand-600);
+  --color-success: var(--vc-success);    --color-warning: var(--vc-warning);   --color-error: var(--vc-error);
+  --font-sans: var(--vc-font-base);      --font-mono: var(--vc-font-mono);
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
+}
+*/

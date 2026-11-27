@@ -1,0 +1,18 @@
+import path from 'path';
+import { defineConfig } from 'vitest/config';
+import { loadEnvFiles } from './scripts/load-env.mjs';
+
+loadEnvFiles(path.resolve(__dirname));
+
+export default defineConfig({
+  test: {
+    environment: 'node',
+    include: ['src/**/*.test.ts'],
+    testTimeout: 20_000,
+  },
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
+});

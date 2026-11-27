@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: azzurro-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: azzurro
+      POSTGRES_PASSWORD: azzurro
+      POSTGRES_DB: azzurro_reviews
+    ports:
+      - "5432:5432"
+    volumes:
+      - azzurro_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U azzurro -d azzurro_reviews"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Optional background Booking.com sync worker (server-side scheduler).
+  # Keep BOOKING_SYNC_ENABLED=false until authorised credentials are available.
+  # Uncomment the app image build + env_file when deploying the worker with Compose.
+  booking-sync:
+    profiles: ["sync"]
+    build:
+      context: .
+      target: worker
+    container_name: azzurro-booking-sync
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://azzurro:azzurro@postgres:5432/azzurro_reviews
+      BOOKING_SYNC_ENABLED: ${BOOKING_SYNC_ENABLED:-false}
+      BOOKING_SYNC_INTERVAL_MINUTES: ${BOOKING_SYNC_INTERVAL_MINUTES:-360}
+      BOOKING_PROVIDER: ${BOOKING_PROVIDER:-disabled}
+      BOOKING_CLIENT_ID: ${BOOKING_CLIENT_ID:-}
+      BOOKING_CLIENT_SECRET: ${BOOKING_CLIENT_SECRET:-}
+      BOOKING_API_KEY: ${BOOKING_API_KEY:-}
+      BOOKING_API_BASE_URL: ${BOOKING_API_BASE_URL:-https://supply-xml.booking.com/review-api}
+      BOOKING_AUTH_URL: ${BOOKING_AUTH_URL:-https://connectivity-authentication.booking.com/token-based-authentication/exchange}
+      BOOKING_PROPERTY_MAP: ${BOOKING_PROPERTY_MAP:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  azzurro_pgdata:

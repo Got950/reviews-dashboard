@@ -323,7 +323,7 @@ Aspect taxonomy (ops topics): cleanliness, check-in, staff/service, noise, facil
 |--------|------|---------|
 | `GET` | `/api/analytics` | KPIs, trends, aspects, comparison |
 | `GET` | `/api/reviews` | Paginated / filtered reviews (+ optional `reviewId` focus) |
-| `POST` | `/api/reviews/import` | CSV/JSON import (max **2 MB**) |
+| `POST` | `/api/reviews/import` | CSV/JSON import (multipart file or JSON body; max **25 MB**) |
 | `POST` | `/api/reviews/reset-demo` | Restore DEMO corpus |
 | `POST` | `/api/reviews/[id]/reply` | Property reply helpers |
 | `POST` | `/api/insights/generate` | Deterministic + optional AI insights (cached) |
